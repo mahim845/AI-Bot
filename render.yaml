@@ -1,0 +1,51 @@
+# BMT ULTIMATE AI — Render deployment (Background Worker)
+# Deploy: Render Dashboard -> New -> Background Worker -> connect this repo -> apply render.yaml
+services:
+  - type: worker
+    name: bmt-ultimate-ai
+    runtime: python
+    plan: starter          # persistent disks require a paid plan
+    region: singapore     # change to the region closest to your users
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: BOT_TOKEN
+        sync: false        # set in Render dashboard (never commit the token)
+      - key: OWNER_ID
+        sync: false        # your Telegram numeric user id
+      - key: DATABASE_PATH
+        value: /var/data/bmt_ultimate.db
+      - key: TEXT_AI_API
+        value: https://text.pollinations.ai/apni+ekta+honda
+      - key: IMAGE_AI_API
+        value: https://image.pollinations.ai/prompt/
+      - key: AI_MODEL
+        value: openai
+      - key: IMAGE_MODEL
+        value: flux
+      - key: ADMIN_IDS
+        sync: false        # optional, comma separated extra bot admins
+      - key: SUPPORT_USERNAME
+        sync: false
+      - key: PUBLIC_GROUP
+        sync: false
+      - key: LOG_CHANNEL
+        sync: false
+      - key: LOG_LEVEL
+        value: INFO
+      - key: AI_TIMEOUT
+        value: 90
+      - key: REQUEST_TIMEOUT
+        value: 30
+      - key: DAILY_REWARD
+        value: 250
+      - key: MAX_BACKUPS
+        value: 5
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    disk:
+      name: bmt-data
+      mountPath: /var/data
+      sizeGB: 1
