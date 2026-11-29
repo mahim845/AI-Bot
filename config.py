@@ -70,7 +70,7 @@ class Config:
     database_path: str = str(BASE_DIR / "data" / "bmt_ultimate.db")
 
     # AI providers
-    text_ai_api: str = "https://text.pollinations.ai/apni+ekta+honda"
+    text_ai_api: str = "https://text.pollinations.ai/"
     image_ai_api: str = "https://image.pollinations.ai/prompt/"
     ai_model: str = "openai"
     image_model: str = "flux"
