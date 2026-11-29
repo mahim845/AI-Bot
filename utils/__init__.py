@@ -1,0 +1,67 @@
+"""
+Shared utility package for BMT ULTIMATE AI.
+"""
+
+from utils.helpers import (
+    chunk_text,
+    display_name,
+    esc,
+    fmt_duration,
+    fmt_dt,
+    fmt_number,
+    get_ai,
+    get_cfg,
+    get_db,
+    log_action,
+    parse_duration,
+    parse_int,
+    progress_bar,
+    safe_answer,
+    safe_edit,
+    safe_reply,
+    truncate,
+    user_mention,
+)
+from utils.language import DEFAULT_LANG, LANG_NAMES, STRINGS, normalize_lang, t
+from utils.permissions import (
+    bot_rights,
+    can_change_group_settings,
+    can_moderate,
+    is_bot_admin,
+    is_chat_admin,
+    is_owner,
+    resolve_target,
+)
+
+__all__ = [
+    "chunk_text",
+    "display_name",
+    "esc",
+    "fmt_duration",
+    "fmt_dt",
+    "fmt_number",
+    "get_ai",
+    "get_cfg",
+    "get_db",
+    "log_action",
+    "parse_duration",
+    "parse_int",
+    "progress_bar",
+    "safe_answer",
+    "safe_edit",
+    "safe_reply",
+    "truncate",
+    "user_mention",
+    "t",
+    "STRINGS",
+    "LANG_NAMES",
+    "DEFAULT_LANG",
+    "normalize_lang",
+    "is_owner",
+    "is_bot_admin",
+    "is_chat_admin",
+    "can_moderate",
+    "can_change_group_settings",
+    "resolve_target",
+    "bot_rights",
+]
